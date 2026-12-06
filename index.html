@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffdce7">
+<meta name="description" content="A little world made with love for Noor, starring Goma and Peach.">
+<title>For Noor ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#784256;--pink:#f477a0;--rose:#ffd2e0;--cream:#fff9f5;--muted:#a56d80}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:#ffe8ef}
+body{margin:0;min-height:100svh;padding:26px 18px 34px;display:grid;place-items:center;overflow-x:hidden;color:var(--ink);font-family:Nunito,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0%,#fff7f7 0,#ffe5ed 48%,#ffd3e1 100%)}
+body:before,body:after{content:'✿';position:fixed;color:#fff8;pointer-events:none;font-size:clamp(100px,24vw,220px);line-height:1;z-index:0}body:before{top:-35px;left:-35px;transform:rotate(-20deg)}body:after{right:-30px;bottom:-45px;transform:rotate(25deg)}
+main{position:relative;z-index:1;width:min(100%,520px);text-align:center}
+.flower{width:78px;height:78px;margin:0 auto 4px;filter:drop-shadow(0 7px 10px #ed8eaa55);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px) rotate(5deg)}}
+.eyebrow{margin:0 0 2px;text-transform:uppercase;letter-spacing:.19em;font-size:10px;font-weight:900;color:#bd8195}
+h1{font:700 clamp(58px,14vw,82px)/.95 Caveat,cursive;margin:0;color:#a94f70}
+.sub{font-size:14px;line-height:1.6;margin:12px auto 27px;max-width:310px;color:#966477;font-weight:700}
+.cards{display:grid;gap:14px;text-align:left}
+a.card{display:flex;align-items:center;gap:15px;padding:17px 17px;text-decoration:none;color:inherit;background:#fffaf8d9;border:1px solid #fff;border-radius:23px;box-shadow:0 9px 26px #b96d8520;transition:transform .18s,box-shadow .18s;backdrop-filter:blur(8px)}
+a.card:active{transform:scale(.975)}
+.art{width:66px;height:66px;flex:0 0 66px;border-radius:19px;display:grid;place-items:center;font-size:34px;background:linear-gradient(145deg,#ffe5ed,#ffc8da)}
+.story .art{background:linear-gradient(145deg,#fff0df,#ffd6e4)}
+.copy{min-width:0;flex:1}.copy strong{display:block;font-size:17px;font-weight:900;margin-bottom:3px}.copy span{display:block;font-size:12px;line-height:1.45;color:#a17485;font-weight:700}
+.arrow{font-size:23px;color:#d47c99;padding:0 3px}
+.footer{margin:25px 0 0;font:600 24px Caveat,cursive;color:#b36c85}.tiny{margin-top:5px;font-size:10px;letter-spacing:.06em;color:#c18b9d;font-weight:800}
+@media(hover:hover){a.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #b96d8530}}
+</style>
+</head>
+<body>
+<main>
+<svg class="flower" viewBox="0 0 100 100" aria-hidden="true">
+ <g transform="translate(50 50)">
+  <g fill="#f69ab6"><ellipse cy="-23" rx="12" ry="24"/><ellipse cy="-23" rx="12" ry="24" transform="rotate(45)"/><ellipse cy="-23" rx="12" ry="24" transform="rotate(90)"/><ellipse cy="-23" rx="12" ry="24" transform="rotate(135)"/><ellipse cy="-23" rx="12" ry="24" transform="rotate(180)"/><ellipse cy="-23" rx="12" ry="24" transform="rotate(225)"/><ellipse cy="-23" rx="12" ry="24" transform="rotate(270)"/><ellipse cy="-23" rx="12" ry="24" transform="rotate(315)"/></g>
+  <g fill="#ffbfd0"><ellipse cy="-15" rx="8" ry="17" transform="rotate(22.5)"/><ellipse cy="-15" rx="8" ry="17" transform="rotate(67.5)"/><ellipse cy="-15" rx="8" ry="17" transform="rotate(112.5)"/><ellipse cy="-15" rx="8" ry="17" transform="rotate(157.5)"/><ellipse cy="-15" rx="8" ry="17" transform="rotate(202.5)"/><ellipse cy="-15" rx="8" ry="17" transform="rotate(247.5)"/><ellipse cy="-15" rx="8" ry="17" transform="rotate(292.5)"/><ellipse cy="-15" rx="8" ry="17" transform="rotate(337.5)"/></g>
+  <circle r="8" fill="#f6c65e"/><circle cx="-3" cy="-2" r="1.5" fill="#fff4bd"/><circle cx="3" cy="2" r="1.3" fill="#fff4bd"/>
+ </g>
+</svg>
+<p class="eyebrow">a tiny corner of the internet</p>
+<h1>For Noor</h1>
+<p class="sub">A little something made just for you, with two tiny friends waiting inside.</p>
+<section class="cards" aria-label="Choose an experience">
+ <a class="card" href="world.html">
+  <div class="art" aria-hidden="true">🐾</div>
+  <div class="copy"><strong>Goma &amp; Peach's World</strong><span>Explore their little world, play with them and pick a scene.</span></div>
+  <span class="arrow" aria-hidden="true">♡</span>
+ </a>
+ <a class="card story" href="story.html">
+  <div class="art" aria-hidden="true">💌</div>
+  <div class="copy"><strong>A Little Story</strong><span>A soft little adventure for the days that feel too heavy.</span></div>
+  <span class="arrow" aria-hidden="true">♡</span>
+ </a>
+</section>
+<p class="footer">made with love, just for you</p>
+<div class="tiny">TAKE YOUR TIME · THERE'S NO RUSH</div>
+</main>
+</body>
+</html>

@@ -31,13 +31,24 @@ const FW=1.1,FH=.84,PX=700;
 function faceCanvas(cfg,blushOnly){const c=document.createElement('canvas');c.width=Math.round(FW*PX);c.height=Math.round(FH*PX);const x=c.getContext('2d');const X=v=>(v+FW/2)*PX,Y=v=>(FH/2-v)*PX;
   if(blushOnly){for(const sx of[-1,1]){const g=x.createRadialGradient(X(sx*cfg.blushX),Y(cfg.blushY),0,X(sx*cfg.blushX),Y(cfg.blushY),.085*PX);g.addColorStop(0,cfg.blush);g.addColorStop(.7,cfg.blush);g.addColorStop(1,'rgba(255,150,170,0)');x.save();x.translate(X(sx*cfg.blushX),Y(cfg.blushY));x.scale(1,.66);x.translate(-X(sx*cfg.blushX),-Y(cfg.blushY));x.fillStyle=g;x.beginPath();x.arc(X(sx*cfg.blushX),Y(cfg.blushY),.085*PX,0,7);x.fill();x.restore()}}
   else{x.lineCap='round';x.strokeStyle='#6a4236';x.lineWidth=.011*PX;
-    // brows / lids
+    // Soft expressive brows: Goma is upbeat, Peach looks worried rather than angry.
     for(const sx of[-1,1]){const ex=X(sx*cfg.eyeX),ey=Y(cfg.eyeY);x.beginPath();
-      if(cfg.brow==='angry'){x.moveTo(ex-sx*.05*PX,ey-.052*PX);x.lineTo(ex+sx*.045*PX,ey-.083*PX)}   // inner end low, outer end high
-      else{x.moveTo(ex-sx*.05*PX,ey-.022*PX);x.lineTo(ex+sx*.05*PX,ey-.034*PX)}                        // flat half-lid line
+      if(cfg.expression==='sad'){
+        x.moveTo(ex-sx*.05*PX,ey-.035*PX);
+        x.quadraticCurveTo(ex,ey-.075*PX,ex+sx*.05*PX,ey-.015*PX);
+      }else{
+        x.moveTo(ex-sx*.05*PX,ey-.025*PX);
+        x.quadraticCurveTo(ex,ey-.065*PX,ex+sx*.05*PX,ey-.025*PX);
+      }
       x.stroke()}
-    // small open pink mouth with outline and tongue
-    const mx=X(0),my=Y(cfg.mouthY);x.fillStyle='#f27c8c';x.beginPath();x.ellipse(mx,my,.026*PX,.04*PX,0,0,7);x.fill();x.fillStyle='#ffb0bb';x.beginPath();x.ellipse(mx,my+.017*PX,.016*PX,.015*PX,0,0,7);x.fill();x.lineWidth=.009*PX;x.beginPath();x.ellipse(mx,my,.026*PX,.04*PX,0,0,7);x.stroke();
+    // Goma gets a warm smile; Peach gets a small, unmistakably sad frown.
+    const mx=X(0),my=Y(cfg.mouthY);x.lineWidth=.012*PX;x.beginPath();
+    if(cfg.expression==='sad'){
+      x.moveTo(mx-.045*PX,my+.012*PX);x.quadraticCurveTo(mx,my-.035*PX,mx+.045*PX,my+.012*PX);
+    }else{
+      x.moveTo(mx-.05*PX,my-.012*PX);x.quadraticCurveTo(mx,my+.055*PX,mx+.05*PX,my-.012*PX);
+    }
+    x.stroke();
     // tiny nose dot line
   }
   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t}
@@ -69,8 +80,8 @@ function makeCat(o){
   const c={name:o.name,cfg,rig,hips,head,body:head,eyes,legs,arms,tail,ears,blushM,hit,ao,x:o.x,z:o.z,yaw:o.yaw||0,spd:0,phase:Math.random()*6,goal:null,faceT:null,faceCam:false,follow:null,
     P:{sit:0,wave:0,lean:0,tilt:0,pitch:0,happy:0,surp:0,hop:0,dance:0,hug:0,jab:0,look:0,spin:0,run:0,blush:0},T:{},blink:rnd(1.5,3),blinkT:-1,gazeT:rnd(1,3),gaze:[0,0],ph:Math.random()*6};
   Object.keys(c.P).forEach(k=>c.T[k]=0);cats.push(c);return c}
-const goma=()=>({name:'Goma',x:-1.2,z:.2,yaw:.5,cfg:{fur:0xb9aead,tail:.13,eyeX:.2,eyeY:-.04,eyeR:.046,lid:.66,brow:'lid',mouthY:-.15,blushX:.3,blushY:-.1,blush:'rgba(246,128,146,.95)',blushOp:.85}});
-const peach=()=>({name:'Peach',x:1.2,z:.2,yaw:-.5,cfg:{fur:0xfffaf6,tail:.07,eyeX:.21,eyeY:-.05,eyeR:.043,lid:1,brow:'angry',mouthY:-.15,blushX:.31,blushY:-.1,blush:'rgba(255,160,178,.9)',blushOp:.5}});
+const goma=()=>({name:'Goma',x:-1.2,z:.2,yaw:.5,cfg:{fur:0xb9aead,tail:.13,eyeX:.2,eyeY:-.04,eyeR:.046,lid:.66,brow:'lid',expression:'happy',mouthY:-.15,blushX:.3,blushY:-.1,blush:'rgba(246,128,146,.95)',blushOp:.85}});
+const peach=()=>({name:'Peach',x:1.2,z:.2,yaw:-.5,cfg:{fur:0xfffaf6,tail:.07,eyeX:.21,eyeY:-.05,eyeR:.043,lid:1,brow:'lid',expression:'sad',mouthY:-.15,blushX:.31,blushY:-.1,blush:'rgba(255,160,178,.9)',blushOp:.5}});
 let G,P;
 function update(c,dt,t){
   const p=c.P;for(const k in p){const rate=k==='hop'||k==='surp'?14:k==='jab'?16:k==='spin'?8:5;p[k]=damp(p[k],c.T[k],rate,dt)}
