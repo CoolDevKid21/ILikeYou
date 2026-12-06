@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#cfe0f2"><title>Goma &amp; Peach 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff6f9c;--ink:#7a3a52}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfe0f2;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);touch-action:none}
+#stage,#stage canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:radial-gradient(120% 90% at 50% 30%,#ffe6ee,#ffd0df 60%,#ffc2d6);transition:opacity 1s,transform 1s}
+#intro.hide{opacity:0;pointer-events:none;transform:scale(1.04)}
+#intro h1{margin:0;font:700 clamp(44px,12vw,70px) 'Caveat',cursive}#intro p{margin:0;font-weight:800;opacity:.75}
+#go{font:800 20px 'Nunito',sans-serif;color:#fff;background:var(--pink);border:0;border-radius:999px;padding:14px 38px;box-shadow:0 8px 18px rgba(255,111,156,.45);cursor:pointer}#go:disabled{opacity:.55}
+#track{width:180px;height:5px;border-radius:5px;background:rgba(122,58,82,.15);overflow:hidden}#bar{height:100%;width:0;background:var(--pink);transition:width .2s}#loadhint{font-size:14px;min-height:1.4em;max-width:340px}
+#mute{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:10;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.75);font-size:20px;cursor:pointer}
+#scenes{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));z-index:9;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 12px}
+#scenes button{font:800 14px 'Nunito',sans-serif;background:rgba(255,255,255,.82);color:var(--ink);border:0;border-radius:999px;padding:10px 14px;box-shadow:0 4px 12px rgba(122,58,82,.2);cursor:pointer}#scenes button:active{transform:scale(.95)}
+#credit{position:fixed;left:10px;bottom:2px;z-index:4;font-size:9px;opacity:.55}#credit a{color:inherit}
+</style></head><body>
+<div id="stage"></div><button id="mute" aria-label="sound">🔊</button>
+<div id="scenes"><button data-s="meet">👋 Wave</button><button data-s="hug">🤗 Hug</button><button data-s="bump">💞 Bump</button><button data-s="poke">👉 Poke</button><button data-s="chase">🏃 Chase</button><button data-s="dance">💃 Dance</button><button data-s="lookcam">📷 Smile</button></div>
+<div id="intro"><h1>Goma &amp; Peach</h1><p>drag to look around · tap them · pick a scene</p><button id="go" disabled>loading…</button><div id="track"><div id="bar"></div></div><div id="loadhint">loading the cats…</div></div>
+<script type="module" src="world.js"></script></body></html>
